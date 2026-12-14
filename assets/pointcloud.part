@@ -1,0 +1,14 @@
+{
+    "configuration": "default",
+    "documentId": "8570a76a8c0c31c84724c6f7",
+    "documentMicroversion": "dcdc7fbb30158570fda4eaa7",
+    "documentVersion": "eae40805e33af2324ccf22f0",
+    "elementId": "28d2d207721c0bd66c777f1d",
+    "fullConfiguration": "default",
+    "id": "MctmTuw4WOANud93D",
+    "isStandardContent": false,
+    "name": "pointcloud <1>",
+    "partId": "JHD",
+    "suppressed": false,
+    "type": "Part"
+}
