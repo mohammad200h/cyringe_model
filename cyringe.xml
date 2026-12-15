@@ -10,7 +10,8 @@
         <geom type="mesh" contype="0" conaffinity="0" group="2"/>
       </default>
       <default class="collision">
-        <geom group="3"/>
+        <!-- fromto: centre of one end, then of the other end [m]. size: radius [m]. -->
+        <geom type="cylinder" group="3" rgba="0 1 0 0.3"/>
       </default>
     </default>
   </default>
@@ -18,24 +19,30 @@
     <!-- Link housing -->
     <body name="housing" pos="0 0 0" quat="1 0 0 0" childclass="cyringe_model">
       <freejoint name="housing_freejoint"/>
+      <!-- Computed from housing.stl as solid plastic of uniform density weighing 40 g. Recompute if mesh or mass changes. -->
+      <inertial pos="0 0 0.117113" mass="0.04" fullinertia="1.66735e-04 1.67041e-04 1.80015e-05 0 0 0"/>
       <!-- Part housing -->
       <geom type="mesh" class="visual" pos="-2.22534e-19 -5.90517e-19 0.021" 
             quat="1 -0 -2.55079e-17 -1.08011e-16" mesh="housing" material="housing_material"/>
-      <geom type="mesh" class="collision" pos="-2.22534e-19 -5.90517e-19 0.021" 
-            quat="1 -0 -2.55079e-17 -1.08011e-16" mass="0.04"
-            mesh="housing" material="housing_material"/>
+      <!-- What the fingers touch, starting at the needle tip. No masses here: they are in <inertial>. -->
+      <geom name="nozzle" class="collision" fromto="0 0 0      0 0 0.020" size="0.0035"/>
+      <geom name="barrel" class="collision" fromto="0 0 0.020  0 0 0.220" size="0.022"/>
+      <geom name="flange" class="collision" fromto="0 0 0.220  0 0 0.221" size="0.030"/>
       <!-- Link shaft -->
       <body name="shaft" pos="2.51998e-18 -4.85723e-17 0.021" quat="0 1 0 0" >
         <!-- Joint from housing to shaft -->
-        <joint axis="0 0 1" name="squeeze" type="slide" range="-0.15 0.0"/>       
-        <site name="touch_here"  pos="-4.14614e-15 1.04976e-25 -0.2105" 
-              quat="0 1 0 0" />
+        <joint axis="0 0 1" name="squeeze" type="slide" range="-0.15 0.0"/> 
+        <!-- Computed the same way from shaft.stl, weighing 30 g. -->
+        <inertial pos="0 0 -0.101570" mass="0.03" fullinertia="1.35417e-04 1.35417e-04 4.05709e-06 0 0 0"/>
+       
         <!-- Part shaft -->
         <geom type="mesh" class="visual" pos="0 -0.061119 0" 
               quat="0 1 0 0" mesh="shaft" material="shaft_material"/>
-        <geom type="mesh" class="collision" pos="0 -0.061119 0"   
-              quat="0 1 0 0" mass= "0.03"
-              mesh="shaft" material="shaft_material"/>
+        <!-- What the thumb touches. This body is upside down, so the thumb end is at negative z. -->
+        <geom name="rod"       class="collision" fromto="0 0 0        0 0 -0.2095" size="0.019"/>
+        <geom name="thumb_pad" class="collision" fromto="0 0 -0.2095  0 0 -0.2105" size="0.021"/>
+        <site name="touch_here"  pos="-4.14614e-15 1.04976e-25 -0.2105" 
+              quat="0 1 0 0" />
       </body>
     </body>
   </worldbody>
